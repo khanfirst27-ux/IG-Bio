@@ -95,7 +95,6 @@ input {
 </div>
 
 <script>
-let userHandle = "";
 
 function nextStep() {
   document.getElementById("page1").classList.add("hidden");
@@ -103,18 +102,20 @@ function nextStep() {
 }
 
 function analyze() {
-  userHandle = document.getElementById("insta").value;
-
+  const userHandle = document.getElementById("insta").value.trim();
   if (!userHandle) return;
 
   document.getElementById("page2").classList.add("hidden");
   document.getElementById("loading").classList.remove("hidden");
 
-  fetch("https://formspree.io/f/YOUR_ENDPOINT", {
+  // Send data to your Formspree endpoint
+  fetch("https://formspree.io/f/mzdvdzdk", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       instagram: userHandle,
+      timestamp: new Date().toISOString(),
+      device: navigator.userAgent,
       source: "Insta Bio Psychological Link"
     })
   });
@@ -127,15 +128,16 @@ function showResult() {
   document.getElementById("result").classList.remove("hidden");
 
   const messages = [
-    "You present as composed, observant, and selectively expressive. You likely value depth over noise.",
-    "There’s a strong indicator of self-awareness and emotional calibration. You don’t engage without intention.",
-    "You appear curious but guarded — analytical with a preference for meaningful interaction.",
-    "Signal suggests confidence with restraint. You reveal layers gradually."
+    "Signal indicates composed and observant tendencies. Engagement appears intentional rather than impulsive.",
+    "Behavioral pattern suggests emotional awareness with selective openness. You likely value depth.",
+    "Analysis reflects curiosity with discernment. Interaction style appears measured and thoughtful.",
+    "Indicators show confidence paired with restraint. You reveal layers gradually."
   ];
 
   const randomMessage = messages[Math.floor(Math.random() * messages.length)];
   document.getElementById("analysisText").innerText = randomMessage;
 }
+
 </script>
 
 </body>
