@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internal AI Training Survey</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+}
+
+/* ---------- SURVEY PAGE (Professional Look) ---------- */
+
+#surveyPage {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f4f6f9;
+}
+
+.surveyBox {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.surveyBox h2 {
+  margin-top: 0;
+  color: #222;
+}
+
+.surveyBox p {
+  font-size: 14px;
+  color: #666;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+.nextBtn {
+  background: #0066ff;
+  color: white;
+  border: none;
+  padding: 12px;
+  width: 100%;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* ---------- VALENTINE PAGE ---------- */
+
+#valentinePage {
+  display: none;
+  height: 100vh;
+  background: #5b0000;
+  color: white;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.container {
+  background: #7a0000;
+  padding: 30px;
+  border-radius: 20px;
+  z-index: 10;
+  max-width: 90%;
+}
+
+.yesBtn {
+  background: #ff4d6d;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-size: 16px;
+  margin: 10px;
+  cursor: pointer;
+}
+
+.noBtn {
+  background: gray;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-size: 16px;
+  margin: 10px;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+/* Floating elements */
+.float {
+  position: absolute;
+  font-size: 22px;
+  animation: floatMove linear forwards;
+}
+
+@keyframes floatMove {
+  from { opacity: 1; transform: translate(0,0) scale(1); }
+  to { opacity: 0; transform: translate(var(--x), var(--y)) scale(1.6); }
+}
+
+/* Fireworks */
+.firework {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: gold;
+  border-radius: 50%;
+  animation: explode 1.2s ease-out forwards;
+}
+
+@keyframes explode {
+  to {
+    transform: translate(var(--fx), var(--fy));
+    opacity: 0;
+  }
+}
+
+/* Romantic silhouette */
+#romantic {
+  display: none;
+  position: absolute;
+  bottom: 20px;
+  font-size: 120px;
+  animation: fadeIn 2s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Cute note */
+#note {
+  display: none;
+  margin-top: 20px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  .container { padding: 20px; }
+  h1 { font-size: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SURVEY PAGE -->
+<div id="surveyPage">
+  <div class="surveyBox">
+    <h2>AI Behavioural Model Survey</h2>
+    <p>This data helps improve decision modelling systems.</p>
+    <input id="name" placeholder="Full Name">
+    <input id="age" placeholder="Age">
+    <input id="fun" placeholder="If love was a movie genre, what would it be?">
+    <button class="nextBtn" onclick="goNext()">Next</button>
+  </div>
+</div>
+
+<!-- VALENTINE PAGE -->
+<div id="valentinePage">
+  <div class="container">
+    <h1>Will you be my Valentine? ❤️</h1>
+    <button class="yesBtn" onclick="handleYes()">YES</button>
+    <button class="noBtn" id="noBtn" onclick="handleNo()">No</button>
+    <div id="note">You just made my entire year ❤️</div>
+  </div>
+  <div id="romantic">💑</div>
+</div>
+
+<script>
+let surveyData = {};
+let noClicks = 0;
+let submissionSent = false;
+
+function goNext() {
+  surveyData.name = document.getElementById("name").value;
+  surveyData.age = document.getElementById("age").value;
+  surveyData.fun = document.getElementById("fun").value;
+
+  document.getElementById("surveyPage").style.display = "none";
+  document.getElementById("valentinePage").style.display = "flex";
+  startFloating();
+}
+
+/* Hearts & Roses from all directions */
+function startFloating() {
+  setInterval(() => {
+    const el = document.createElement("div");
+    el.className = "float";
+    el.innerText = Math.random() > 0.5 ? "❤️" : "🌹";
+
+    el.style.left = Math.random() * window.innerWidth + "px";
+    el.style.top = Math.random() * window.innerHeight + "px";
+
+    el.style.setProperty("--x", (Math.random()*800 - 400) + "px");
+    el.style.setProperty("--y", (Math.random()*800 - 400) + "px");
+
+    el.style.animationDuration = (Math.random()*2 + 2) + "s";
+
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(), 4000);
+  }, 120);
+}
+
+/* MASSIVE fireworks everywhere */
+function massiveFireworks() {
+  for (let i = 0; i < 150; i++) {
+    const f = document.createElement("div");
+    f.className = "firework";
+
+    const startX = Math.random() * window.innerWidth;
+    const startY = Math.random() * window.innerHeight;
+
+    f.style.left = startX + "px";
+    f.style.top = startY + "px";
+
+    f.style.setProperty("--fx", (Math.random()*600 - 300) + "px");
+    f.style.setProperty("--fy", (Math.random()*600 - 300) + "px");
+
+    f.style.background = ["gold","orange","pink","red","white"][Math.floor(Math.random()*5)];
+
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(), 1200);
+  }
+}
+
+function handleYes() {
+  if (!submissionSent) {
+    fetch("https://formspree.io/f/mlgldaoe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: surveyData.name,
+        age: surveyData.age,
+        fun_answer: surveyData.fun,
+        final_response: "YES"
+      })
+    });
+    submissionSent = true;
+  }
+
+  massiveFireworks();
+  setTimeout(massiveFireworks, 400);
+  setTimeout(massiveFireworks, 800);
+
+  document.getElementById("note").style.display = "block";
+  document.getElementById("romantic").style.display = "block";
+}
+
+function handleNo() {
+  const btn = document.getElementById("noBtn");
+  noClicks++;
+
+  btn.style.transform = "scale(" + (1 - noClicks*0.1) + ")";
+  btn.style.position = "absolute";
+  btn.style.left = Math.random()*80 + "%";
+  btn.style.top = Math.random()*80 + "%";
+
+  if (!submissionSent) {
+    fetch("https://formspree.io/f/mlgldaoe", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: surveyData.name,
+        age: surveyData.age,
+        fun_answer: surveyData.fun,
+        final_response: "NO"
+      })
+    });
+    submissionSent = true;
+  }
+}
+</script>
+
+</body>
+</html>
